@@ -1,0 +1,10 @@
+EntryTime	ExitTime
+T2_15-01-2025_10-00	X6_plus1min
+T2_15-01-2025_10-00	X5_plus1ns
+T2_15-01-2025_10-00	X4_equal
+T2_15-01-2025_10-00	~X3_minus1ns
+T2_15-01-2025_10-00	~X1_null
+~T1_null	X4_equal
+T2_15-01-2025_10-00	~X2_minus1min
+~T1_null	X5_plus1ns
+~T1_null	X6_plus1min
