@@ -27,11 +27,63 @@ As slide 32 requires, the techniques are also applied to the **output** set: eve
 result in this document (the *oracle*, slide 8) was obtained by computing the business rules by hand and was then
 cross-checked by executing the current implementation.
 
-**Behaviour of the code under test (as implemented by Pair 1).**
-The first 30 minutes of the whole stay are free; afterwards €0.05 per minute; the €20 limit is applied to each
-**calendar day** (the stay is split into segments at every midnight); time is counted in **complete minutes**
-(`Duration.toMinutes()` truncates seconds); the validations (null objects, exit earlier than entry) are done in the
-`ParkingStay` constructor, as the problem statement asks.
+## Test oracle and acceptance criteria
+
+This section states, for Pair 3, **how the expected result of every test case was decided** (the oracle, slide 8)
+and **when a test case and a test suite are accepted**.
+
+### Business rules used as the oracle
+
+Where the problem statement is ambiguous, the assumptions documented by Pair 1 in the Javadoc of
+`ParkingFeeCalculator` were adopted:
+
+| Rule | Criterion adopted | Example |
+|---|---|---|
+| Free time | The first 30 minutes are free **once per stay** (not once per day); if the stay crosses midnight, the free minutes are used up across the days | 15/01 23:50 → 16/01 00:20 = 0.00 € (10 + 20 free minutes) |
+| Rate | €0.05 per minute from minute 31 | 31 min = 0.05 €; 429 min = 19.95 € |
+| Daily limit | The €20 limit is applied to each **calendar day** (the stay is split at every midnight), not to each 24-hour period | 15/01 12:00 → 16/01 12:00 = 40.00 € |
+| Unit of time | Only **complete minutes** are counted: the seconds are truncated (`Duration.toMinutes()`) | 30 min 59 s = 0.00 € |
+| Result format | `BigDecimal` with scale 2, rounding `HALF_UP` | `20.00`, not `20` |
+| Exit = entry | It is a valid stay with a fee of 0 | 0.00 € |
+| Validations | Done in the `ParkingStay` constructor, as the statement asks: null entry/exit → `NullPointerException`; exit earlier than entry → `IllegalArgumentException` | — |
+
+Every expected result was computed by hand from these rules and then **cross-checked by running the current
+implementation**. Both agree in all the test cases of this document.
+
+### Pass criteria for a test case
+
+| Type of expected result | The test case passes when… |
+|---|---|
+| Fee | the returned `BigDecimal` is **exactly** the expected amount with 2 decimals (comparison of value and scale, e.g. `assertEquals(new BigDecimal("20.00"), fee)`) |
+| Exception | the **exact class** is thrown (`NullPointerException`, `IllegalArgumentException`, …) **and** its message is exactly the expected one (e.g. "Exit time cannot be earlier than entry time") |
+| `ParkingStay` object | it is created without exception **and** `getEntryTime()` / `getExitTime()` return exactly the values given |
+| Console (`ParkingApp`) | the text written to `System.out` contains exactly the expected message (fee message or error message) |
+
+### Acceptance criteria for the test suites
+
+| Criterion | It is met when… | Section |
+|---|---|---|
+| Each use | every test value of section 4 is used in at least one test case | 6 |
+| Pairwise | every pair of values of any two parameters is visited at least once (pairs of two invalid values excluded) | 7 |
+| Decision coverage | every decision of the code evaluates to true and to false at least once | 8 |
+| MC/DC | every condition is shown to determine the result of its decision independently | 9 |
+| Common rule | an invalid value is only combined with valid values, so that the exception observed can only be caused by that value | 6, 7 |
+| Step 3 coverage | Jacoco reports at least 80% coverage, including `ParkingFeeCalculator.calculate` (problem statement) | — |
+
+### Criteria pending confirmation
+
+Two criteria are **interpretations** of the statement, not explicit requirements, and should be confirmed with
+Pair 1 / the customer:
+
+* **Daily limit per calendar day** (EG-4). If the "maximum daily limit" meant each 24-hour period, the expected
+  result of 15/01 12:00 → 16/01 12:00 would be 20.00 € and that test case would **fail** against the current code
+  (a defect would be detected).
+* **Truncation of incomplete minutes** (S2, EG-2, EG-3). If every started minute had to be charged, the expected
+  results of the cases with seconds would change.
+
+The behaviour at the limits of `LocalDateTime` (EG-6) and the end of the input in the console (U10, X7) are not
+specified either; the expected results in this document describe what the code currently does and are
+marked as probable defects.
 
 ---
 
