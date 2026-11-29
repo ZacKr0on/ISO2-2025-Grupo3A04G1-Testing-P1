@@ -1,0 +1,3 @@
+# PICT model - ParkingApp console input (exit values chosen relative to U1)
+EntryLine: U1_15/01/2025_10:00, U3_29/02/2024_10:00, ~U2_15-01-2025_10:00, ~U4_29/02/2025_10:00, ~U5_31/04/2025_10:00, ~U6_15/01/2025_24:00, ~U7_15/01/2025_9:00, ~U8_empty, ~U9_leading_space, ~U10_EOF
+ExitLine:  X1_15/01/2025_11:00, X2_15/01/2025_09:59, X3_15/01/2025_10:00, ~X4_15-01-2025_11:00, ~X5_31/04/2025_10:00, ~X6_empty, ~X7_EOF

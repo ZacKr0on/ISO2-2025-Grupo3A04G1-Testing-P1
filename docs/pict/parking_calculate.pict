@@ -1,0 +1,6 @@
+# PICT model - ParkingStay + ParkingFeeCalculator.calculate (Problem 1)
+# Entry: entry date-time | Length: exit = entry + N minutes | Seconds: seconds added to exit
+# '~' marks invalid values (PICT never combines two invalid values in one test case)
+Entry:   ~E1_null, E2_15-01-2025_10-00, E3_15-01-2025_00-00, E4_15-01-2025_23-50, E5_28-02-2024_23-50
+Length:  ~L1_nullExit, ~L2_minus1, L3_0, L4_1, L5_29, L6_30, L7_31, L8_429, L9_430, L10_431, L11_1440, L12_4320
+Seconds: S1_00, S2_59
