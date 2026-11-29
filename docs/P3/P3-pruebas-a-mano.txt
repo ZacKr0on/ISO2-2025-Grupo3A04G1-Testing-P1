@@ -1,7 +1,8 @@
 P3 · ASESOR DE RIEGO DE INVERNADERO
-Diseño de pruebas a mano — ET.02.01, aplicado al código de ET.02.04
+Grupo revisor P1 · Diseño de pruebas a mano de P3 (ET.02.01 / ET.02.04)
 Proyecto recibido: Project_3_Source · paquete es.uclm.iso2.greenhouse
-Pareja responsable: __________________  Rama y commit del código: __________________
+Responsables: Carlos Ruiz Velasco, Celia Núñez Acosta y Alejandro Aceña Tirado.
+Código evaluado de P3: develop, commit 72a64f90957c4141942d4ca2225d403fe64ff890.
 
 RESUMEN DE LOS RECUENTOS
 864 combinaciones en el modelo discreto elegido · 12 filas each-use · 72 pairwise.
