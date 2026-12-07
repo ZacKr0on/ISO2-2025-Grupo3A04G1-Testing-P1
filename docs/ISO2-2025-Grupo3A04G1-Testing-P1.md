@@ -1,11 +1,13 @@
 # ISO2-2025-Grupo3A04G1-Testing-P1
 
+**Owners:** David Villanueva Fiz and Pablo Cabrera Haro
+
 ## Test Case Design — Problem 1: Parking fee calculator (TW.02.01)
 
 | Step | Responsible | Deliverable |
 |---|---|---|
 | Step 1 – Implement the program | Pair 1 | Maven project `ISO2-2025-Grupo3A04G1-Testing-P1` |
-| **Step 2 – Design the test cases (this document)** | **Pair 2**: [Member 1], [Member 2] | `ISO2-2025-Grupo3A04G1-Testing-P1.pdf` (branch `test_design`) |
+| **Step 2 – Design the test cases (this document)** | **Pair 2**: David Villanueva Fiz, Pablo Cabrera Haro | `ISO2-2025-Grupo3A04G1-Testing-P1.pdf` (branch `test_design`) |
 | Step 3 – Implement the test cases in JUnit | Pair 3 | Test classes in the `hotfix` branch |
 
 **Code version analysed:** branch `test_design`, commit `2ff161f` ("Initial commit: parking fee calculator"),

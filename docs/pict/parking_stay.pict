@@ -1,3 +1,4 @@
+# Owners: David Villanueva Fiz and Pablo Cabrera Haro
 # PICT model - ParkingStay constructor (reference entry 15/01/2025 10:00)
 EntryTime: ~T1_null, T2_15-01-2025_10-00
 ExitTime:  ~X1_null, ~X2_minus1min, ~X3_minus1ns, X4_equal, X5_plus1ns, X6_plus1min
